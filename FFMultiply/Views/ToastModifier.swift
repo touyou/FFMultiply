@@ -33,6 +33,8 @@ private struct ToastModifier: ViewModifier {
                     .transition(.opacity.combined(with: .scale))
                     .id(message.id)
                     .task(id: message.id) {
+                        // 0.7 秒で消えるので VoiceOver のフォーカスが届かない。出した時点で読み上げる
+                        AccessibilityNotification.Announcement(message.text).post()
                         // extraShort 相当の短い表示。
                         try? await Task.sleep(for: .milliseconds(700))
                         withAnimation { self.message = nil }
