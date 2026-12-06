@@ -1,16 +1,9 @@
-//
-//  GlassStyles.swift
-//  FFMultiply
-//
-//  Liquid Glass 共通のスタイル / modifier。
-//  Liquid Glass は iOS 26+ の API のため、デプロイ先 iOS 18 では material フォールバックする。
-//  Glass API の直接使用は本ファイルに集約する。
-//
+// Liquid Glass は iOS 26+ の API のため、デプロイ先 iOS 18 では material フォールバックする。
+// Glass API の直接使用は本ファイルに集約する。
 
 import SwiftUI
 
 extension View {
-    /// ポップアップカード（Result / Tutorial）や Toast 用の角丸ガラスカード。
     @ViewBuilder
     func ffGlassCard(cornerRadius: CGFloat = 20) -> some View {
         if #available(iOS 26, *) {
@@ -37,6 +30,14 @@ extension View {
                 self.buttonStyle(.bordered).tint(tint)
             }
         }
+    }
+
+    /// 主ボタンの横に並ぶ副ボタン。色で目立たせず、本文の色の文字とグレーの枠で押せることを示す。
+    func ffSecondaryButtonStyle() -> some View {
+        self.ffButtonStyle(tint: FFColor.gray)
+            .buttonBorderShape(.capsule)
+            .foregroundStyle(.primary)
+            .overlay { Capsule().strokeBorder(.gray.opacity(0.5)) }
     }
 
     /// ツールバーのボタンのような円形の Liquid Glass ボタンスタイル（閉じるボタン等のアイコン用）。

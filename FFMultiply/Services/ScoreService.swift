@@ -1,9 +1,4 @@
-//
-//  ScoreService.swift
-//  FFMultiply
-//
-//  スコアの読み出し・全削除と、オンラインランキングへの登録・退会。画面と App Intent の両方がここを通す。
-//
+// スコアの読み出し・全削除と、オンラインランキングへの登録・退会。画面と App Intent の両方がここを通す。
 
 import Foundation
 import Observation

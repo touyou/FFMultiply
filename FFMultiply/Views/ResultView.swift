@@ -1,11 +1,3 @@
-//
-//  ResultView.swift
-//  FFMultiply
-//
-//  ゲーム終了時のリザルトカード。UI層は Liquid Glass カード、得点はブランド配色で大きく表示。
-//  元デザインに寄せすぎず、SwiftUI らしい自然なレイアウトにする。
-//
-
 import SwiftUI
 
 struct ResultView: View {
@@ -55,7 +47,7 @@ struct ResultView: View {
                 Button(action: onExit) {
                     Text("EXIT").frame(maxWidth: .infinity)
                 }
-                .ffButtonStyle(tint: FFColor.gray)
+                .ffSecondaryButtonStyle()
             }
             .controlSize(.large)
         }

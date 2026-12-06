@@ -1,18 +1,11 @@
-//
-//  FFProblem.swift
-//  FFMultiply
-//
-//  16 進の九九（0〜F × 0〜F）の 1 問と、その出題セット。
-//
+// 16 進の九九（0〜F × 0〜F）の 1 問と、その出題セット。
 
 import Foundation
 
-/// 16 進の 1 桁。
 enum FNum: Int, CaseIterable {
     case zero = 0, one, two, three, four, five, six, seven
     case eight, nine, a, b, c, d, e, f
 
-    /// 表示用の 1 文字（0〜9, A〜F）。
     var symbol: String { String(rawValue, radix: 16, uppercase: true) }
 }
 

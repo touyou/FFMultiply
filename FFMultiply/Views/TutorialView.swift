@@ -1,10 +1,3 @@
-//
-//  TutorialView.swift
-//  FFMultiply
-//
-//  チュートリアルのポップアップ。app icon + tutorial1..6 をページングで表示する。
-//
-
 import SwiftUI
 
 struct TutorialView: View {

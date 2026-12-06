@@ -1,11 +1,6 @@
-//
-//  ScreenshotTests.swift
-//  FFMultiplyUITests
-//
-//  App Store 用のスクリーンショットを撮る。挙動のテストではなく、アプリを各画面まで
-//  進めて画像を添付するだけ。`scripts/capture_screenshots.sh` が端末・言語ごとに実行し、
-//  添付を取り出して `Screenshots/<platform>/<locale>/` に並べる。
-//
+// App Store 用のスクリーンショットを撮る。挙動のテストではなく、アプリを各画面まで
+// 進めて画像を添付するだけ。`scripts/capture_screenshots.sh` が端末・言語ごとに実行し、
+// 添付を取り出して `Screenshots/<platform>/<locale>/` に並べる。
 
 import XCTest
 
@@ -86,7 +81,6 @@ final class ScreenshotTests: XCTestCase {
 
     // MARK: - 補助
 
-    /// アプリを起動し直し、ホームが出るまで待つ。
     @discardableResult
     private func launch(extraArguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()

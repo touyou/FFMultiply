@@ -1,10 +1,3 @@
-//
-//  OnlineRankingViewModel.swift
-//  FFMultiply
-//
-//  オンラインランキングの取得と表示モード（Top50 / Nearby）を管理する。
-//
-
 import Foundation
 import Observation
 
@@ -20,7 +13,6 @@ final class OnlineRankingViewModel {
     /// 撮影用の固定データで動かしている間は Firebase を起動しないため、使うときに初めて参照する。
     private var service: RankingService { RankingService.shared }
 
-    /// ランキングを取得する。
     func load() async {
         if ScreenshotFixture.isActive {
             entries = ScreenshotFixture.ranking

@@ -1,9 +1,4 @@
-//
-//  AboutView.swift
-//  FFMultiply
-//
-//  設定の「INFO」。バージョン・フィードバック・法務をここにまとめ、設定にはアプリの設定だけを残す。
-//
+// 設定の「INFO」。バージョン・フィードバック・法務をここにまとめ、設定にはアプリの設定だけを残す。
 
 import SwiftUI
 
@@ -69,7 +64,7 @@ struct AboutView: View {
         .tint(FFColor.green)
         .scrollContentBackground(.hidden)
         .background(FFColor.settingGray.ignoresSafeArea())
-        .navigationTitle("INFO")
+        .navigationTitle("Info")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

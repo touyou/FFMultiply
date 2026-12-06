@@ -1,10 +1,5 @@
-//
-//  AppCheckSetup.swift
-//  FFMultiply
-//
-//  Firebase App Check の設定。ランキングへの書き込みが本物のアプリからだと
-//  サーバ側で確かめられるようにする（App Attest）。
-//
+// Firebase App Check の設定。ランキングへの書き込みが本物のアプリからだと
+// サーバ側で確かめられるようにする（App Attest）。
 
 import DeviceCheck
 import FirebaseAppCheck
