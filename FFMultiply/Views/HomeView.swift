@@ -32,22 +32,22 @@ struct HomeView: View {
                 VStack(spacing: 14) {
                     // Siri から始めたときと同じ経路を通す。
                     Button(intent: StartTimeAttackIntent()) {
-                        Text("time attack").frame(maxWidth: .infinity)
+                        Text("TIME ATTACK").frame(maxWidth: .infinity)
                     }
                     .ffButtonStyle(prominent: true, tint: FFColor.green)
                     .accessibilityIdentifier("timeAttackButton")
                     // スコアの 2 つは Siri から開くときと同じ Intent を通す。
                     Button(intent: ShowScoresIntent(board: .local)) {
-                        MenuLabel(title: "local score")
+                        MenuLabel(title: "LOCAL SCORE")
                     }
                     .ffButtonStyle(prominent: false, tint: FFColor.green)
                     .accessibilityIdentifier("localScoreButton")
                     Button(intent: ShowScoresIntent(board: .online)) {
-                        MenuLabel(title: "online ranking")
+                        MenuLabel(title: "ONLINE RANKING")
                     }
                     .ffButtonStyle(prominent: false, tint: FFColor.green)
                     .accessibilityIdentifier("onlineRankingButton")
-                    MenuButton(title: "settings") { navigator.sheet = .settings }
+                    MenuButton(title: "SETTINGS") { navigator.sheet = .settings }
                         .accessibilityIdentifier("settingsButton")
                 }
                 .controlSize(.large)

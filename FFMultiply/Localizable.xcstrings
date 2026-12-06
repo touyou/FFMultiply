@@ -625,7 +625,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INFO"
+            "value" : "Info"
           }
         },
         "ja" : {
@@ -829,7 +829,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "WHAT'S NEW"
+            "value" : "What's New"
           }
         },
         "ja" : {
