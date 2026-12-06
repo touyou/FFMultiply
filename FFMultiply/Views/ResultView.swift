@@ -55,7 +55,7 @@ struct ResultView: View {
                 Button(action: onExit) {
                     Text("EXIT").frame(maxWidth: .infinity)
                 }
-                .ffButtonStyle(tint: FFColor.gray)
+                .ffSecondaryButtonStyle()
             }
             .controlSize(.large)
         }

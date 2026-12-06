@@ -39,6 +39,14 @@ extension View {
         }
     }
 
+    /// 主ボタンの横に並ぶ副ボタン。色で目立たせず、本文の色の文字とグレーの枠で押せることを示す。
+    func ffSecondaryButtonStyle() -> some View {
+        self.ffButtonStyle(tint: FFColor.gray)
+            .buttonBorderShape(.capsule)
+            .foregroundStyle(.primary)
+            .overlay { Capsule().strokeBorder(.gray.opacity(0.5)) }
+    }
+
     /// ツールバーのボタンのような円形の Liquid Glass ボタンスタイル（閉じるボタン等のアイコン用）。
     /// iOS 18 では `.bordered` の円形にフォールバックする。
     @ViewBuilder
