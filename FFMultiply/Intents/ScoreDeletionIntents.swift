@@ -1,11 +1,6 @@
-//
-//  ScoreDeletionIntents.swift
-//  FFMultiply
-//
-//  消す操作の Intent。Siri / ショートカットからは requestConfirmation で確認してから消し、
-//  画面の確認アラートからは確認なしの版（…NowIntent）を呼ぶ。アプリ内のボタンからは
-//  requestConfirmation を出せないため、確認する Intent はボタンから呼ばない。
-//
+// 消す操作の Intent。Siri / ショートカットからは requestConfirmation で確認してから消し、
+// 画面の確認アラートからは確認なしの版（…NowIntent）を呼ぶ。アプリ内のボタンからは
+// requestConfirmation を出せないため、確認する Intent はボタンから呼ばない。
 
 import AppIntents
 

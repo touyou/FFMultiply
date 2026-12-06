@@ -1,11 +1,3 @@
-//
-//  FFMultiplyApp.swift
-//  FFMultiply
-//
-//  SwiftUI アプリのエントリポイント。SwiftData コンテナの構築、
-//  旧 Realm データの一度きり移行、広告の同意取得と事前ロードを起動時に行う。
-//
-
 import SwiftUI
 import SwiftData
 import AppIntents

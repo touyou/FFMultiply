@@ -1,11 +1,3 @@
-//
-//  LocalScoreView.swift
-//  FFMultiply
-//
-//  ローカルスコア一覧（SwiftData）。同点は同順位でランク付けし、上位 50 件を表示。
-//  データが無いときは ContentUnavailableView を表示する。
-//
-
 import SwiftUI
 import SwiftData
 import AppIntents
@@ -18,7 +10,6 @@ struct LocalScoreView: View {
 
     @State private var showDeleteConfirm = false
 
-    /// ランキング表示の 1 行。
     private struct RankedScore: Identifiable {
         let id: PersistentIdentifier
         let rank: Int
@@ -26,7 +17,6 @@ struct LocalScoreView: View {
         let date: Date
     }
 
-    /// 同点同順位でランク付けした上位 50 件。
     private var ranked: [RankedScore] {
         var result: [RankedScore] = []
         var currentRank = 0

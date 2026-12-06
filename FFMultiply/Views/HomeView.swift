@@ -1,11 +1,3 @@
-//
-//  HomeView.swift
-//  FFMultiply
-//
-//  ホーム画面。key_visual と 4 つのアクション、最下部にバナー広告。
-//  初回起動時はチュートリアルを表示する。
-//
-
 import SwiftUI
 import AppIntents
 

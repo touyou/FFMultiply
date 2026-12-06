@@ -1,10 +1,3 @@
-//
-//  SettingsView.swift
-//  FFMultiply
-//
-//  設定画面。UI層(ツールバー/ボタン)は Liquid Glass、コンテンツ層は FF ブランド(settingGray)。
-//
-
 import SwiftUI
 import AppIntents
 

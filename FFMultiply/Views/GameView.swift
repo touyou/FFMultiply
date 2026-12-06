@@ -1,11 +1,3 @@
-//
-//  GameView.swift
-//  FFMultiply
-//
-//  タイムアタック本体。上半分に表示部（タイマー・問題・入力・操作）、
-//  下半分に 4×4 の 16進キーパッドを配置する。ダーク基調。
-//
-
 import StoreKit
 import SwiftUI
 import SwiftData
@@ -116,7 +108,6 @@ struct GameView: View {
     }
 }
 
-/// 表示部（上）とキーパッド（下）の配置。
 /// iOS 27.1 以降は `ArrangementView` に任せ、iPhone Duo の半開きなどハードウェアの状態に
 /// 合わせて表示部と操作部（キーパッド）をシステムが分割配置できるようにする。
 private struct GameLayout: View {
@@ -168,7 +159,6 @@ private struct GameDisplay: View {
 
             Spacer()
 
-            // 問題: 左オペランド × 右オペランド
             HStack(spacing: 12) {
                 OperandLabel(text: vm.leftText)
                 Text("×")
@@ -180,7 +170,6 @@ private struct GameDisplay: View {
             .frame(maxWidth: .infinity)
             .ignoresSafeArea(edges: .horizontal)
 
-            // 入力表示
             Text(vm.displayInput)
                 .accessibilityIdentifier("answerInput")
                 .font(.dseg7(size: 40))
@@ -256,7 +245,6 @@ private struct GameCloseLabel: View {
     }
 }
 
-/// 役割の異なるアクション（DELETE/DONE）用の塗りカプセルラベル。
 private struct ActionLabel: View {
     let title: LocalizedStringKey
     let systemImage: String

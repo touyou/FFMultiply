@@ -1,14 +1,7 @@
-//
-//  RankingService.swift
-//  FFMultiply
-//
-//  Firebase Realtime Database を async/await でラップしたオンラインランキング。
-//
-//  自分のレコードは匿名認証の uid を key にして `scores_v2/<uid>` に置く。
-//  以前の版は `scores/<identifierForVendor>` に書いていた。端末 ID をほかの利用者に配らないよう、
-//  旧レコードはサーバー側で key をハッシュにした `scores_legacy` へ写してあり、こちらだけを読む。
-//  `scores_v2` に登録できた端末は、旧レコードを両方の場所から自分で消す。
-//
+// 自分のレコードは匿名認証の uid を key にして `scores_v2/<uid>` に置く。
+// 以前の版は `scores/<identifierForVendor>` に書いていた。端末 ID をほかの利用者に配らないよう、
+// 旧レコードはサーバー側で key をハッシュにした `scores_legacy` へ写してあり、こちらだけを読む。
+// `scores_v2` に登録できた端末は、旧レコードを両方の場所から自分で消す。
 
 import CryptoKit
 import Foundation
@@ -16,7 +9,6 @@ import UIKit
 import FirebaseAuth
 import FirebaseDatabase
 
-/// ランキングの 1 エントリ。
 struct RankEntry: Identifiable, Equatable {
     let id = UUID()
     let rank: Int
@@ -28,7 +20,6 @@ struct RankEntry: Identifiable, Equatable {
 final class RankingService {
     static let shared = RankingService()
 
-    /// ランキングに登録できる名前の最大文字数。
     static let maxNameLength = 20
     /// データベースのルールが許す名前の長さ（UTF-16 の単位数）。ルールは文字数ではなく
     /// この単位で数えるため、絵文字などで 20 文字がこれを超える場合はさらに切り詰める。
@@ -41,10 +32,8 @@ final class RankingService {
     private static let hashedLegacyPath = "scores_legacy"
     /// ハッシュの前に付ける文字列。scripts/migrate-legacy-scores.mjs と Android 版と同じ値にする。
     nonisolated private static let legacyKeySalt = "ffmultiplier-ranking-legacy:"
-    /// 起動時の登録し直しが済んだことを示す UserDefaults のキー。
     private static let migratedKey = "rankingMigratedToV2"
 
-    /// ランキングの 1 行（並べ替え前）。
     private typealias Row = (key: String, score: Int, name: String)
 
     private let ref = Database.database().reference()
@@ -59,7 +48,6 @@ final class RankingService {
             .joined()
     }
 
-    /// ランキングに登録できる長さに名前を切り詰める。
     static func normalizedName(_ name: String) -> String {
         var name = String(name.prefix(maxNameLength))
         while name.utf16.count > maxNameUTF16Length {
@@ -103,7 +91,6 @@ final class RankingService {
         }
     }
 
-    /// 全スコアを取得し、順位付けした配列を返す。
     /// 併せて自分の順位（見つからなければ 0）と、自分の行の並び順インデックス（無ければ nil）も返す。
     func fetchRanking() async -> (entries: [RankEntry], myRank: Int, myIndex: Int?) {
         let uid = await signedInUserID()

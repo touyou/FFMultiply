@@ -1,10 +1,3 @@
-//
-//  ScoreEntry.swift
-//  FFMultiply
-//
-//  ローカルスコアの永続化モデル（SwiftData）。旧 Realm `Score` の後継。
-//
-
 import Foundation
 import SwiftData
 

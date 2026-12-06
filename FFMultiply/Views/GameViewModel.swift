@@ -1,11 +1,3 @@
-//
-//  GameViewModel.swift
-//  FFMultiply
-//
-//  16進掛け算ゲームの出題・入力・採点・コンボ・タイマー状態を管理する。
-//  旧 GameViewController のロジックを踏襲。
-//
-
 import Foundation
 import Observation
 
@@ -59,13 +51,11 @@ final class GameViewModel {
         input += value.symbol
     }
 
-    /// 1 文字削除。
     func delete() {
         guard !input.isEmpty else { return }
         input.removeLast()
     }
 
-    /// 解答判定。正誤に応じてスコア・コンボを更新し、次の問題へ。
     func done() {
         guard let current else { return }
         let accepted = current.answer == input
@@ -102,7 +92,6 @@ final class GameViewModel {
     }
     #endif
 
-    /// 1 秒経過。0 になったら終了する。
     func tick() {
         guard !isFinished else { return }
         remaining -= 1

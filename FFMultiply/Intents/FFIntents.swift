@@ -1,14 +1,8 @@
-//
-//  FFIntents.swift
-//  FFMultiply
-//
-//  Siri / ショートカットから呼べる操作。ホーム画面の「time attack」ボタンも
-//  StartTimeAttackIntent を通す。
-//
+// Siri / ショートカットから呼べる操作。ホーム画面の「time attack」ボタンも
+// StartTimeAttackIntent を通す。
 
 import AppIntents
 
-/// タイムアタックを始める（アプリを開く）。
 struct StartTimeAttackIntent: AppIntent {
     static let title: LocalizedStringResource = "Start Time Attack"
     static let description = IntentDescription("Opens FFMultiplier and starts a 60-second time attack.")
@@ -29,7 +23,6 @@ struct StartTimeAttackIntent: AppIntent {
     }
 }
 
-/// 端末に保存されたハイスコアを答える。
 struct GetHighScoreIntent: AppIntent {
     static let title: LocalizedStringResource = "Get High Score"
     static let description = IntentDescription("Tells your best time attack score on this device.")
@@ -47,7 +40,6 @@ struct GetHighScoreIntent: AppIntent {
     }
 }
 
-/// どちらのスコア一覧か。
 enum ScoreBoard: String, AppEnum {
     case local, online
 

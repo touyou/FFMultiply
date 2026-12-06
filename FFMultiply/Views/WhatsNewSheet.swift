@@ -19,7 +19,6 @@ enum WhatsNew {
 
     @MainActor static let releases: [Release] = []
 
-    /// 起動時に出すお知らせ。`prepareOnLaunch()` が決める
     @MainActor private(set) static var pending: Release?
 
     /// 起動時に 1 回だけ呼ぶ。新機能の無い版でも呼ぶ（新しく入れた人は、ここでこの版を見終えたことになる）
@@ -62,7 +61,6 @@ enum AppUpdate {
 }
 
 extension View {
-    /// アプリの一番外側の画面に付ける。`WhatsNew.prepareOnLaunch()` が決めたお知らせを出す
     func whatsNewOnUpdate() -> some View {
         modifier(WhatsNewOnUpdate())
     }
@@ -151,7 +149,6 @@ private struct WhatsNewRow: View {
     }
 }
 
-/// 情報の「新機能」。版を選ぶと、そのときのお知らせをもう一度出す
 struct WhatsNewHistoryView: View {
     @State private var selection: WhatsNew.Release?
 
@@ -184,7 +181,6 @@ private struct WhatsNewHistoryRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Version \(release.version)")
                     .font(.headline.monospacedDigit())
-                // 見出しを並べて、開く前に中身の見当がつくようにする
                 HStack(spacing: 0) {
                     ForEach(Array(release.items.enumerated()), id: \.element.id) { index, item in
                         if index > 0 { Text(verbatim: " · ") }

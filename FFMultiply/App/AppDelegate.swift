@@ -1,10 +1,5 @@
-//
-//  AppDelegate.swift
-//  FFMultiply
-//
-//  Firebase の起動のみを担う軽量 AppDelegate。
-//  Google Mobile Ads は同意の取得後に起動する（`AdManager.prepareAds()`）。
-//
+// Firebase の起動のみを担う軽量 AppDelegate。
+// Google Mobile Ads は同意の取得後に起動する（`AdManager.prepareAds()`）。
 
 import UIKit
 import FirebaseCore
