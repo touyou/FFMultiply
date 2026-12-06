@@ -30,10 +30,10 @@ struct OnlineRankingView: View {
                 .padding(.top, 8)
 
                 List(vm.displayedEntries) { entry in
-                    Text("\(entry.rank). \(entry.score) points\n\t \(entry.name)")
-                        .font(.futuraMedium(size: 16))
-                        .foregroundStyle(FFColor.white)
-                        .listRowBackground(Color.clear)
+                    ScoreRow(rank: entry.rank, score: entry.score) {
+                        Text(verbatim: entry.name)
+                    }
+                    .listRowBackground(Color.clear)
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
@@ -121,5 +121,35 @@ private struct RegisterScoreButton: View {
 private struct RegisterScoreLabel: View {
     var body: some View {
         Text("REGISTER MY SCORE").frame(maxWidth: .infinity)
+    }
+}
+
+/// ランキングとローカルスコアの 1 行。順位は控えめに、主役（名前や日付）を左、点数を右端に大きく置く。
+struct ScoreRow<Title: View>: View {
+    let rank: Int
+    let score: Int
+    @ViewBuilder let title: Title
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(rank, format: .number)
+                .font(.futuraMedium(size: 14).monospacedDigit())
+                .foregroundStyle(FFColor.white.opacity(0.6))
+                .frame(minWidth: 28, alignment: .trailing)
+            title
+                .font(.futuraMedium(size: 17))
+                .foregroundStyle(FFColor.white)
+                .lineLimit(1)
+            Spacer(minLength: 8)
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                Text(score, format: .number)
+                    .font(.futuraBold(size: 22).monospacedDigit())
+                Text(verbatim: "pt")
+                    .font(.futuraMedium(size: 12))
+                    .foregroundStyle(FFColor.white.opacity(0.6))
+            }
+            .foregroundStyle(FFColor.white)
+        }
+        .accessibilityElement(children: .combine)
     }
 }

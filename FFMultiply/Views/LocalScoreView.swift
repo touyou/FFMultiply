@@ -49,10 +49,10 @@ struct LocalScoreView: View {
                         .foregroundStyle(FFColor.white)
                 } else {
                     List(ranked) { row in
-                        Text("\(row.rank). \(row.score) points\n\t date: \(row.date.formatted(date: .abbreviated, time: .omitted))")
-                            .font(.futuraMedium(size: 16))
-                            .foregroundStyle(FFColor.white)
-                            .listRowBackground(Color.clear)
+                        ScoreRow(rank: row.rank, score: row.score) {
+                            Text(row.date, format: .dateTime.year().month().day())
+                        }
+                        .listRowBackground(Color.clear)
                     }
                     .listStyle(.plain)
                     .scrollContentBackground(.hidden)
