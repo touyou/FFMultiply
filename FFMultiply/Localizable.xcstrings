@@ -636,6 +636,23 @@
         }
       }
     },
+    "Info" : {
+      "comment" : "情報画面のタイトル。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "情報"
+          }
+        }
+      }
+    },
     "RATE THIS APP" : {
       "comment" : "情報画面の行。App Store のレビューを書く画面を開く。",
       "localizations" : {
@@ -824,12 +841,29 @@
       }
     },
     "WHAT'S NEW" : {
-      "comment" : "情報画面の行と、版ごとの新機能の一覧のタイトル。",
+      "comment" : "情報画面の行。バージョンごとの新機能の一覧を開く。",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "WHAT'S NEW"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新機能"
+          }
+        }
+      }
+    },
+    "What's New" : {
+      "comment" : "バージョンごとの新機能の一覧のタイトル。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's New"
           }
         },
         "ja" : {
