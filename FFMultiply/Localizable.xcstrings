@@ -841,7 +841,7 @@
       }
     },
     "WHAT'S NEW" : {
-      "comment" : "情報画面の行。版ごとの新機能の一覧を開く。",
+      "comment" : "情報画面の行。バージョンごとの新機能の一覧を開く。",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -858,7 +858,7 @@
       }
     },
     "What's New" : {
-      "comment" : "版ごとの新機能の一覧のタイトル。",
+      "comment" : "バージョンごとの新機能の一覧のタイトル。",
       "localizations" : {
         "en" : {
           "stringUnit" : {
