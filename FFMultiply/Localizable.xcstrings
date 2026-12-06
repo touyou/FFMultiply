@@ -625,6 +625,23 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
+            "value" : "INFO"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "情報"
+          }
+        }
+      }
+    },
+    "Info" : {
+      "comment" : "情報画面のタイトル。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "Info"
           }
         },
@@ -824,7 +841,24 @@
       }
     },
     "WHAT'S NEW" : {
-      "comment" : "情報画面の行と、版ごとの新機能の一覧のタイトル。",
+      "comment" : "情報画面の行。版ごとの新機能の一覧を開く。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHAT'S NEW"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新機能"
+          }
+        }
+      }
+    },
+    "What's New" : {
+      "comment" : "版ごとの新機能の一覧のタイトル。",
       "localizations" : {
         "en" : {
           "stringUnit" : {

@@ -163,7 +163,7 @@ struct WhatsNewHistoryView: View {
                 WhatsNewHistoryRow(release: release)
             }
         }
-        .navigationTitle("WHAT'S NEW")
+        .navigationTitle("What's New")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif

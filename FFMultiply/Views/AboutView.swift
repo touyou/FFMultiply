@@ -69,7 +69,7 @@ struct AboutView: View {
         .tint(FFColor.green)
         .scrollContentBackground(.hidden)
         .background(FFColor.settingGray.ignoresSafeArea())
-        .navigationTitle("INFO")
+        .navigationTitle("Info")
         .navigationBarTitleDisplayMode(.inline)
     }
 }
