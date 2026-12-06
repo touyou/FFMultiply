@@ -150,6 +150,8 @@ struct ScoreRow<Title: View>: View {
             }
             .foregroundStyle(FFColor.white)
         }
+        // 区切り線は既定だと最初の文字の左端から引かれ、2 桁の順位だけずれるので行の左端にそろえる
+        .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
         .accessibilityElement(children: .combine)
     }
 }
