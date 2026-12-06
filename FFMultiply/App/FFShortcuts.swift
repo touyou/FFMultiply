@@ -1,10 +1,5 @@
-//
-//  FFShortcuts.swift
-//  FFMultiply
-//
-//  Siri / Spotlight のフレーズ。パッケージに置くとメタデータから落ちるのでアプリターゲットに置く。
-//  日本語のフレーズは AppShortcuts.xcstrings にある。
-//
+// Siri / Spotlight のフレーズ。パッケージに置くとメタデータから落ちるのでアプリターゲットに置く。
+// 日本語のフレーズは AppShortcuts.xcstrings にある。
 
 import AppIntents
 

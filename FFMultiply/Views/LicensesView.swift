@@ -1,10 +1,3 @@
-//
-//  LicensesView.swift
-//  FFMultiply
-//
-//  同梱しているライブラリとフォントのライセンス。一覧から選ぶと全文を出す。
-//
-
 import SwiftUI
 
 struct LicensesView: View {

@@ -1,10 +1,3 @@
-//
-//  ToastModifier.swift
-//  FFMultiply
-//
-//  旧 ToastSwift の代替。accepted / failed の短いトーストを Liquid Glass で表示する。
-//
-
 import SwiftUI
 
 /// トーストで表示するメッセージ。表示ごとに新しい id を割り当てて再アニメーションさせる。
@@ -35,7 +28,6 @@ private struct ToastModifier: ViewModifier {
                     .task(id: message.id) {
                         // 0.7 秒で消えるので VoiceOver のフォーカスが届かない。出した時点で読み上げる
                         AccessibilityNotification.Announcement(message.text).post()
-                        // extraShort 相当の短い表示。
                         try? await Task.sleep(for: .milliseconds(700))
                         withAnimation { self.message = nil }
                     }

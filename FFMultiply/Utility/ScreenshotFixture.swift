@@ -1,26 +1,19 @@
+// App Store 用スクリーンショットの撮影（UI テスト `ScreenshotTests`）向けの固定データ。
+// 起動引数 `-uitest-screenshot-fixture` を付けて Debug ビルドを起動したときだけ有効になり、
+// Release ビルドでは常に無効（通常の挙動は変わらない）。
+// 有効な間は次のようにして、毎回同じ画面が撮れるようにする。
+// - Firebase を起動せず、ランキングは固定の一覧を表示する（本番のデータベースを読み書きしない）
+// - 広告・UMP の同意フォーム・ATT の許可ダイアログ・初回チュートリアルを出さない
+// - ローカルスコアはメモリ上の SwiftData に置いた固定の履歴を使う（端末の保存先に触れない）
+// - ゲームはタイマーを止め、固定の問題・入力・得点で表示する
+//   （`-uitest-screenshot-result` を併せて付けると、開いた直後に終了してリザルトを出す）
 //
-//  ScreenshotFixture.swift
-//  FFMultiply
-//
-//  App Store 用スクリーンショットの撮影（UI テスト `ScreenshotTests`）向けの固定データ。
-//  起動引数 `-uitest-screenshot-fixture` を付けて Debug ビルドを起動したときだけ有効になり、
-//  Release ビルドでは常に無効（通常の挙動は変わらない）。
-//
-//  有効な間は次のようにして、毎回同じ画面が撮れるようにする。
-//  - Firebase を起動せず、ランキングは固定の一覧を表示する（本番のデータベースを読み書きしない）
-//  - 広告・UMP の同意フォーム・ATT の許可ダイアログ・初回チュートリアルを出さない
-//  - ローカルスコアはメモリ上の SwiftData に置いた固定の履歴を使う（端末の保存先に触れない）
-//  - ゲームはタイマーを止め、固定の問題・入力・得点で表示する
-//    （`-uitest-screenshot-result` を併せて付けると、開いた直後に終了してリザルトを出す）
-//
-//  名前などの文言は撮影時の言語（`xcodebuild -testLanguage`）に合わせて切り替える。
-//
+// 名前などの文言は撮影時の言語（`xcodebuild -testLanguage`）に合わせて切り替える。
 
 import Foundation
 import SwiftData
 
 enum ScreenshotFixture {
-    /// 撮影用の固定データで動かすか。
     static var isActive: Bool {
         #if DEBUG
         ProcessInfo.processInfo.arguments.contains("-uitest-screenshot-fixture")
@@ -58,7 +51,6 @@ enum ScreenshotFixture {
         (80, "2026-09-20"), (60, "2026-09-18"),
     ]
 
-    /// 固定の履歴を入れたメモリ上のコンテナを作る。
     @MainActor
     static func makeContainer() throws -> ModelContainer {
         let container = try ModelContainer(

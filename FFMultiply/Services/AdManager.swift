@@ -1,11 +1,4 @@
-//
-//  AdManager.swift
-//  FFMultiply
-//
-//  Google Mobile Ads SDK v12+（Swift、`GAD` プレフィックス撤廃）のラッパー。
-//  MobileAds の起動とインタースティシャル広告の load / present を担う。
-//  起動の順番は UMP の同意 → ATT の許可 → SDK 起動 → 広告の読み込み（`prepareAds()`）。
-//
+// 起動の順番は UMP の同意 → ATT の許可 → SDK 起動 → 広告の読み込み（`prepareAds()`）。
 
 import Foundation
 import UIKit
@@ -17,7 +10,6 @@ import GoogleMobileAds
 final class AdManager {
     static let shared = AdManager()
 
-    /// 広告ユニットID（現行踏襲）。
     static let bannerAdUnitID = "ca-app-pub-2853999389157478/6345144062"
     static let interstitialAdUnitID = "ca-app-pub-2853999389157478/3692728869"
 
@@ -36,7 +28,6 @@ final class AdManager {
 
     private init() {}
 
-    /// 同意の取得 → ATT の許可 → SDK 起動 → インタースティシャルの事前ロードを順に行う（アプリ起動時に一度）。
     func prepareAds() async {
         guard !Self.adsDisabled else { return }
         await ConsentManager.shared.gatherConsent()
@@ -54,7 +45,6 @@ final class AdManager {
         loadInterstitial()
     }
 
-    /// App Tracking Transparency の許可をリクエストする。
     /// 未決定のときのみプロンプトが表示される。アプリがアクティブな状態で呼ぶこと。
     /// 許可が得られた場合のみ AdMob が IDFA を用いたパーソナライズ広告を配信する。
     func requestTrackingAuthorization() async {
@@ -62,7 +52,6 @@ final class AdManager {
         _ = await ATTrackingManager.requestTrackingAuthorization()
     }
 
-    /// インタースティシャル広告を事前ロードする。
     func loadInterstitial() {
         guard !Self.adsDisabled, isStarted else { return }
         Task {
@@ -78,7 +67,6 @@ final class AdManager {
         }
     }
 
-    /// ロード済みならインタースティシャルを表示し、次回用に再ロードする。
     func presentInterstitial() {
         guard !Self.adsDisabled else { return }
         guard let interstitial, let root = Self.rootViewController() else { return }
@@ -87,7 +75,6 @@ final class AdManager {
         loadInterstitial()
     }
 
-    /// 現在の最前面のビューコントローラを取得する。
     static func rootViewController() -> UIViewController? {
         let scene = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }

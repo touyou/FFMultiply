@@ -1,17 +1,12 @@
+// App Intents を AppIntentsTesting で動いているアプリに対して実行する。Siri のフレーズの
+// 聞き取りまでは届かないので、フレーズは実機の Siri で確かめる。
 //
-//  IntentTests.swift
-//  FFMultiplyUITests
+// `-uitest-screenshot-fixture` で起動し、ローカルスコアはメモリ上の固定の履歴、
+// ランキングは Firebase に触れない固定の一覧で動かす。名前（UserDefaults）を書き換える
+// Intent はシミュレーターの設定を汚すのでここでは実行しない。
 //
-//  App Intents を AppIntentsTesting で動いているアプリに対して実行する。Siri のフレーズの
-//  聞き取りまでは届かないので、フレーズは実機の Siri で確かめる。
-//
-//  `-uitest-screenshot-fixture` で起動し、ローカルスコアはメモリ上の固定の履歴、
-//  ランキングは Firebase に触れない固定の一覧で動かす。名前（UserDefaults）を書き換える
-//  Intent はシミュレーターの設定を汚すのでここでは実行しない。
-//
-//  AppIntentsTesting は iOS 27 からなので、UI テストターゲットのデプロイメントターゲットは 27.0。
-//  `CODE_SIGNING_ALLOWED=NO` を付けた `test` では AppIntentsTesting が Code=803 で全件失敗する。
-//
+// AppIntentsTesting は iOS 27 からなので、UI テストターゲットのデプロイメントターゲットは 27.0。
+// `CODE_SIGNING_ALLOWED=NO` を付けた `test` では AppIntentsTesting が Code=803 で全件失敗する。
 
 import AppIntentsTesting
 import XCTest

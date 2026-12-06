@@ -1,12 +1,7 @@
-//
-//  ConsentManager.swift
-//  FFMultiply
-//
-//  Google User Messaging Platform (UMP) のラッパー。EEA・英国などで必要な
-//  広告の同意フォーム（GDPR メッセージ）を起動時に出し、設定画面から
-//  プライバシーの設定（同意の変更）を開けるようにする。
-//  同意が取れる（`canRequestAds` が true になる）までは広告 SDK を起動しない。
-//
+// Google User Messaging Platform (UMP) のラッパー。EEA・英国などで必要な
+// 広告の同意フォーム（GDPR メッセージ）を起動時に出し、設定画面から
+// プライバシーの設定（同意の変更）を開けるようにする。
+// 同意が取れる（`canRequestAds` が true になる）までは広告 SDK を起動しない。
 
 import Foundation
 import UIKit
@@ -20,7 +15,6 @@ final class ConsentManager {
     /// 広告をリクエストしてよい状態か（同意済み、または同意が不要な地域）。
     private(set) var canRequestAds = false
 
-    /// 設定画面に「プライバシーの設定」を出す必要があるか。
     private(set) var isPrivacyOptionsRequired = false
 
     private init() {}
@@ -47,7 +41,6 @@ final class ConsentManager {
         refresh()
     }
 
-    /// プライバシーの設定フォームを表示する（同意の変更・撤回）。
     func presentPrivacyOptionsForm() async {
         do {
             try await ConsentForm.presentPrivacyOptionsForm(from: AdManager.rootViewController())

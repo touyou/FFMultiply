@@ -1,13 +1,8 @@
-//
-//  ToolbarStyles.swift
-//  FFMultiply
-//
-//  ツールバー項目の共通部品。iPhone Duo ではツールバー項目が画面端の縦のバーへ移り、
-//  あふれた項目はタイトル付きでオーバーフローメニューに入るため、
-//  role / タイトル / あふれる順序をここで揃える。
-//  role の `.close` / `.confirm` は iOS 26+、`visibilityPriority` は iOS 27+ の API のため、
-//  デプロイ先 iOS 18 では role なし・優先度指定なしにフォールバックする。
-//
+// ツールバー項目の共通部品。iPhone Duo ではツールバー項目が画面端の縦のバーへ移り、
+// あふれた項目はタイトル付きでオーバーフローメニューに入るため、
+// role / タイトル / あふれる順序をここで揃える。
+// role の `.close` / `.confirm` は iOS 26+、`visibilityPriority` は iOS 27+ の API のため、
+// デプロイ先 iOS 18 では role なし・優先度指定なしにフォールバックする。
 
 import SwiftUI
 
@@ -24,7 +19,6 @@ struct FFCloseButton: View {
     }
 }
 
-/// 編集内容を確定するボタン（Save など）。
 struct FFConfirmButton: View {
     let title: LocalizedStringKey
     let action: () -> Void

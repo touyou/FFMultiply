@@ -1,10 +1,3 @@
-//
-//  OnlineRankingView.swift
-//  FFMultiply
-//
-//  オンラインランキング。Top50 / Nearby セグメント、SHARE / REGISTER、自分の順位表示。
-//
-
 import SwiftUI
 import AppIntents
 
