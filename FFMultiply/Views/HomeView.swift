@@ -40,12 +40,12 @@ struct HomeView: View {
                     Button(intent: ShowScoresIntent(board: .local)) {
                         MenuLabel(title: "LOCAL SCORE")
                     }
-                    .ffButtonStyle(prominent: false, tint: FFColor.green)
+                    .ffSecondaryButtonStyle()
                     .accessibilityIdentifier("localScoreButton")
                     Button(intent: ShowScoresIntent(board: .online)) {
                         MenuLabel(title: "ONLINE RANKING")
                     }
-                    .ffButtonStyle(prominent: false, tint: FFColor.green)
+                    .ffSecondaryButtonStyle()
                     .accessibilityIdentifier("onlineRankingButton")
                     MenuButton(title: "SETTINGS") { navigator.sheet = .settings }
                         .accessibilityIdentifier("settingsButton")
@@ -113,7 +113,7 @@ private struct MenuButton: View {
         Button(action: action) {
             MenuLabel(title: title)
         }
-        .ffButtonStyle(prominent: false, tint: FFColor.green)
+        .ffSecondaryButtonStyle()
     }
 }
 
