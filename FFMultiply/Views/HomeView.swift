@@ -3,6 +3,7 @@ import AppIntents
 
 struct HomeView: View {
     @Environment(AppNavigator.self) private var navigator
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var showTutorial = false
 
     private let storage = UserDefaults.standard
@@ -10,44 +11,23 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                Spacer(minLength: 24)
-                
-                Image("key_visual")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxHeight: 200)
-                    .padding(.horizontal, 40)
-                    .padding(.top, 32)
-
-                Spacer(minLength: 24)
-
-                VStack(spacing: 14) {
-                    // Siri から始めたときと同じ経路を通す。
-                    Button(intent: StartTimeAttackIntent()) {
-                        Text("TIME ATTACK").frame(maxWidth: .infinity)
+                if dynamicTypeSize.isAccessibilitySize {
+                    // 大きい文字ではボタンが縦に伸びて画面に収まらない。詰めると 1 行に切れてしまうのでスクロールにする
+                    ScrollView {
+                        VStack(spacing: 24) {
+                            HomeKeyVisual()
+                            HomeMenu()
+                        }
+                        .padding(.bottom, 24)
                     }
-                    .ffButtonStyle(prominent: true, tint: FFColor.green)
-                    .accessibilityIdentifier("timeAttackButton")
-                    // スコアの 2 つは Siri から開くときと同じ Intent を通す。
-                    Button(intent: ShowScoresIntent(board: .local)) {
-                        MenuLabel(title: "LOCAL SCORE")
-                    }
-                    .ffSecondaryButtonStyle()
-                    .accessibilityIdentifier("localScoreButton")
-                    Button(intent: ShowScoresIntent(board: .online)) {
-                        MenuLabel(title: "ONLINE RANKING")
-                    }
-                    .ffSecondaryButtonStyle()
-                    .accessibilityIdentifier("onlineRankingButton")
-                    MenuButton(title: "SETTINGS") { navigator.sheet = .settings }
-                        .accessibilityIdentifier("settingsButton")
+                    .scrollBounceBehavior(.basedOnSize)
+                } else {
+                    Spacer(minLength: 24)
+                    HomeKeyVisual()
+                    Spacer(minLength: 24)
+                    HomeMenu()
+                    Spacer(minLength: 24)
                 }
-                .controlSize(.large)
-                // iPad で画面幅いっぱいに伸びて間延びしないよう、iPhone と同じくらいの幅で止める
-                .frame(maxWidth: 420)
-                .padding(.horizontal, 40)
-
-                Spacer(minLength: 24)
 
                 AdBannerView()
             }
@@ -97,6 +77,49 @@ struct HomeView: View {
     }
 }
 
+private struct HomeKeyVisual: View {
+    var body: some View {
+        Image("key_visual")
+            .resizable()
+            .scaledToFit()
+            .frame(maxHeight: 200)
+            .padding(.horizontal, 40)
+            .padding(.top, 32)
+    }
+}
+
+private struct HomeMenu: View {
+    @Environment(AppNavigator.self) private var navigator
+
+    var body: some View {
+        VStack(spacing: 14) {
+            // Siri から始めたときと同じ経路を通す。
+            Button(intent: StartTimeAttackIntent()) {
+                MenuLabel(title: "TIME ATTACK")
+            }
+            .ffButtonStyle(prominent: true, tint: FFColor.green)
+            .accessibilityIdentifier("timeAttackButton")
+            // スコアの 2 つは Siri から開くときと同じ Intent を通す。
+            Button(intent: ShowScoresIntent(board: .local)) {
+                MenuLabel(title: "LOCAL SCORE")
+            }
+            .ffSecondaryButtonStyle()
+            .accessibilityIdentifier("localScoreButton")
+            Button(intent: ShowScoresIntent(board: .online)) {
+                MenuLabel(title: "ONLINE RANKING")
+            }
+            .ffSecondaryButtonStyle()
+            .accessibilityIdentifier("onlineRankingButton")
+            MenuButton(title: "SETTINGS") { navigator.sheet = .settings }
+                .accessibilityIdentifier("settingsButton")
+        }
+        .controlSize(.large)
+        // iPad で画面幅いっぱいに伸びて間延びしないよう、iPhone と同じくらいの幅で止める
+        .frame(maxWidth: 420)
+        .padding(.horizontal, 40)
+    }
+}
+
 private struct MenuButton: View {
     let title: LocalizedStringKey
     let action: () -> Void
@@ -113,6 +136,8 @@ private struct MenuLabel: View {
     let title: LocalizedStringKey
 
     var body: some View {
-        Text(title).frame(maxWidth: .infinity)
+        Text(title)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
     }
 }

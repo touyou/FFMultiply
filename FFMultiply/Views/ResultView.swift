@@ -5,6 +5,8 @@ struct ResultView: View {
     let isHighScore: Bool
     let onExit: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     private let shareURL = URL(string: "https://itunes.apple.com/us/app/ffmultiplier/id1151801381?l=ja&ls=1&mt=8")!
     private var shareText: String {
         "I got \(score) points! Let's play FFMultiplier with me! #FFMultiplier"
@@ -38,7 +40,11 @@ struct ResultView: View {
                 .padding(.vertical, 20)
                 .background(FFColor.blackBackground, in: .rect(cornerRadius: 20))
 
-            HStack(spacing: 12) {
+            // 大きい文字で横に並べると、カードの幅では 1 文字ずつ縦に折り返してしまう
+            let buttonLayout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 12))
+                : AnyLayout(HStackLayout(spacing: 12))
+            buttonLayout {
                 ShareLink(item: shareURL, message: Text(shareText)) {
                     Text("SHARE").frame(maxWidth: .infinity)
                 }
