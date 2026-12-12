@@ -118,10 +118,21 @@ private struct RegisterScoreLabel: View {
 }
 
 /// ランキングとローカルスコアの 1 行。順位は控えめに、主役（名前や日付）を左、点数を右端に大きく置く。
+/// 文字が大きい設定では主役を省略せずに折り返し、点数をその下に回す。
 struct ScoreRow<Title: View>: View {
     let rank: Int
     let score: Int
     @ViewBuilder let title: Title
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var stacksScoreBelowTitle: Bool { dynamicTypeSize.isAccessibilitySize }
+
+    private var titleAndScoreLayout: AnyLayout {
+        stacksScoreBelowTitle
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+    }
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
@@ -129,22 +140,32 @@ struct ScoreRow<Title: View>: View {
                 .font(.futuraMedium(size: 14).monospacedDigit())
                 .foregroundStyle(FFColor.white.opacity(0.6))
                 .frame(minWidth: 28, alignment: .trailing)
-            title
-                .font(.futuraMedium(size: 17))
-                .foregroundStyle(FFColor.white)
-                .lineLimit(1)
-            Spacer(minLength: 8)
-            HStack(alignment: .firstTextBaseline, spacing: 2) {
-                Text(score, format: .number)
-                    .font(.futuraBold(size: 22).monospacedDigit())
-                Text(verbatim: "pt")
-                    .font(.futuraMedium(size: 12))
-                    .foregroundStyle(FFColor.white.opacity(0.6))
+            titleAndScoreLayout {
+                title
+                    .font(.futuraMedium(size: 17))
+                    .foregroundStyle(FFColor.white)
+                    .lineLimit(stacksScoreBelowTitle ? nil : 1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                ScorePoints(score: score)
             }
-            .foregroundStyle(FFColor.white)
         }
         // 区切り線は既定だと最初の文字の左端から引かれ、2 桁の順位だけずれるので行の左端にそろえる
         .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
         .accessibilityElement(children: .combine)
+    }
+}
+
+private struct ScorePoints: View {
+    let score: Int
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 2) {
+            Text(score, format: .number)
+                .font(.futuraBold(size: 22).monospacedDigit())
+            Text(verbatim: "pt")
+                .font(.futuraMedium(size: 12))
+                .foregroundStyle(FFColor.white.opacity(0.6))
+        }
+        .foregroundStyle(FFColor.white)
     }
 }

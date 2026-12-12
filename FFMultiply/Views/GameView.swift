@@ -133,6 +133,7 @@ private struct GameLayout: View {
 }
 
 // 盤面は 7 セグの固定サイズで組んでいるので、記号や数字も Dynamic Type で伸ばさない。
+// 大きい文字の設定では、キーと操作ボタンを長押しの拡大表示で読めるようにする。
 private struct GameDisplay: View {
     let vm: GameViewModel
 
@@ -143,14 +144,14 @@ private struct GameDisplay: View {
             // タイマーは下のキーパッド等と中心線を揃える。
             ZStack {
                 Text(vm.timeText)
-                    .font(.dseg7(size: 17))
+                    .font(.dseg7(fixedSize: 17))
                     .foregroundStyle(FFColor.green)
                     .frame(maxWidth: .infinity)
                     .ignoresSafeArea(edges: .horizontal)
                 HStack {
                     GameCloseButton()
                         .ffGlassCircleButtonStyle()
-                        .accessibilityLabel("Close")
+                        .accessibilityShowsLargeContentViewer()
                     Spacer()
                 }
                 .padding(.horizontal)
@@ -172,7 +173,7 @@ private struct GameDisplay: View {
 
             Text(vm.displayInput)
                 .accessibilityIdentifier("answerInput")
-                .font(.dseg7(size: 40))
+                .font(.dseg7(fixedSize: 40))
                 .foregroundStyle(FFColor.white)
                 .frame(maxWidth: .infinity)
                 .ignoresSafeArea(edges: .horizontal)
@@ -186,9 +187,10 @@ private struct GameDisplay: View {
                 } label: {
                     ActionLabel(title: "DELETE", systemImage: "delete.left.fill", background: FFColor.red)
                 }
+                .accessibilityShowsLargeContentViewer()
                 Spacer(minLength: 8)
                 Text(vm.scoreText)
-                    .font(.dseg7(size: 20))
+                    .font(.dseg7(fixedSize: 20))
                     .foregroundStyle(FFColor.white)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
@@ -200,6 +202,7 @@ private struct GameDisplay: View {
                 } label: {
                     ActionLabel(title: "DONE", systemImage: "checkmark", background: FFColor.green)
                 }
+                .accessibilityShowsLargeContentViewer()
             }
             .padding(.horizontal)
             // iPad でキーパッドと同じ上限の幅に寄せる。iPhone と Duo には掛からない
@@ -238,7 +241,8 @@ private struct GameCloseButton: View {
 // ガラス込みで 44pt 程度のタップ領域を確保する。
 private struct GameCloseLabel: View {
     var body: some View {
-        Image(systemName: "xmark")
+        Label("Close", systemImage: "xmark")
+            .labelStyle(.iconOnly)
             .font(.system(size: 17, weight: .semibold))
             .foregroundStyle(FFColor.white)
             .frame(width: 30, height: 30)
@@ -252,7 +256,7 @@ private struct ActionLabel: View {
 
     var body: some View {
         Label(title, systemImage: systemImage)
-            .font(.futuraBold(size: 16))
+            .font(.futuraBold(fixedSize: 16))
             .foregroundStyle(.white)
             .padding(.horizontal, 18)
             .padding(.vertical, 12)
@@ -265,7 +269,7 @@ private struct OperandLabel: View {
 
     var body: some View {
         Text(text)
-            .font(.dseg7(size: 48))
+            .font(.dseg7(fixedSize: 48))
             .foregroundStyle(FFColor.blackReversible)
             .frame(minWidth: 64, minHeight: 72)
             .padding(8)
@@ -307,10 +311,11 @@ private struct KeypadKey: View {
             vm.tapNumber(number)
         } label: {
             Text(number.symbol)
-                .font(.dseg7(size: 36))
+                .font(.dseg7(fixedSize: 36))
                 .foregroundStyle(FFColor.gray)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(.rect)
         }
+        .accessibilityShowsLargeContentViewer()
     }
 }
