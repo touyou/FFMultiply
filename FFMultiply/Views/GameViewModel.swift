@@ -67,7 +67,9 @@ final class GameViewModel {
         guard let current else { return }
         let accepted = current.answer == input
         lastJudgement = Judgement(accepted: accepted)
-        toast = ToastMessage(accepted ? "accepted" : "failed")
+        toast = accepted
+            ? ToastMessage("accepted")
+            : ToastMessage("failed", detail: "\(current.left.symbol) × \(current.right.symbol) = \(current.answer)")
         if accepted {
             score += pointsAccepted + min(pointsCombo * (combo / 5), maxComboBonus)
             combo += 1
