@@ -907,6 +907,30 @@
           }
         }
       }
+    },
+    "Which scores to open: the ones on this device, or the online ranking." : {
+      "comment" : "App Intents（Siri / ショートカット）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開くスコア。この端末のスコアか、オンラインランキングか"
+          }
+        }
+      }
+    },
+    "The name shown with your scores in the online ranking." : {
+      "comment" : "App Intents（Siri / ショートカット）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンラインランキングでスコアと一緒に出る名前"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
