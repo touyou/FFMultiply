@@ -65,7 +65,7 @@ struct ShowScoresIntent: AppIntent {
         Summary("Show \(\.$board)")
     }
 
-    @Parameter(title: "Score Board", default: .local)
+    @Parameter(title: "Score Board", description: "Which scores to open: the ones on this device, or the online ranking.", default: .local)
     var board: ScoreBoard
 
     @Dependency private var navigator: AppNavigator
@@ -111,7 +111,7 @@ struct SetUserNameIntent: AppIntent {
         Summary("Set user name to \(\.$name)")
     }
 
-    @Parameter(title: "User Name")
+    @Parameter(title: "User Name", description: "The name shown with your scores in the online ranking.")
     var name: String
 
     @Dependency private var scores: ScoreService
