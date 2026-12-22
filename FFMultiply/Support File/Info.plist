@@ -44,7 +44,7 @@
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
-		<string>FFWhite</string>
+		<string>FFHomeBackground</string>
 		<key>UIImageName</key>
 		<string>key_visual</string>
 		<key>UIImageRespectsSafeAreaInsets</key>

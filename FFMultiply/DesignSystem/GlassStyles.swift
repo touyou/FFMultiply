@@ -19,13 +19,13 @@ extension View {
     func ffButtonStyle(prominent: Bool = false, tint: Color) -> some View {
         if #available(iOS 26, *) {
             if prominent {
-                self.buttonStyle(.glassProminent).tint(tint)
+                self.buttonStyle(.glassProminent).tint(tint).foregroundStyle(FFColor.onProminent)
             } else {
                 self.buttonStyle(.glass).tint(tint)
             }
         } else {
             if prominent {
-                self.buttonStyle(.borderedProminent).tint(tint)
+                self.buttonStyle(.borderedProminent).tint(tint).foregroundStyle(FFColor.onProminent)
             } else {
                 self.buttonStyle(.bordered).tint(tint)
             }

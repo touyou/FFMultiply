@@ -45,10 +45,10 @@
       "color" : {
         "color-space" : "srgb",
         "components" : {
-          "red" : "0.530",
+          "red" : "0.337",
           "alpha" : "1.000",
-          "blue" : "0.229",
-          "green" : "0.355"
+          "blue" : "0.125",
+          "green" : "0.216"
         }
       }
     }
