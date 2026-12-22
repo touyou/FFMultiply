@@ -12,7 +12,14 @@ final class GameViewModel {
     private(set) var combo: Int = 0
     private(set) var remaining: Int = 60
     private(set) var isFinished: Bool = false
+    /// 直近の判定。同じ正誤が続いても毎回触覚を返せるよう、判定ごとに別の値にする。
+    private(set) var lastJudgement: Judgement?
     var toast: ToastMessage?
+
+    struct Judgement: Equatable {
+        let id = UUID()
+        let accepted: Bool
+    }
 
     // MARK: スコア定数（旧実装踏襲）
     private let limitTime = 60
@@ -59,7 +66,10 @@ final class GameViewModel {
     func done() {
         guard let current else { return }
         let accepted = current.answer == input
-        toast = ToastMessage(accepted ? "accepted" : "failed")
+        lastJudgement = Judgement(accepted: accepted)
+        toast = accepted
+            ? ToastMessage("accepted")
+            : ToastMessage("failed", detail: "\(current.left.symbol) × \(current.right.symbol) = \(current.answer)")
         if accepted {
             score += pointsAccepted + min(pointsCombo * (combo / 5), maxComboBonus)
             combo += 1

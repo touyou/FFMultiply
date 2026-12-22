@@ -21,6 +21,9 @@ struct GameView: View {
         .background(FFColor.blackBackground.ignoresSafeArea())
         .statusBarHidden()
         .toast($vm.toast)
+        .sensoryFeedback(trigger: vm.lastJudgement) { _, judgement in
+            judgement.map { $0.accepted ? .success : .error }
+        }
         .task {
             // 広告表示などで一時的に view が disappear→reappear すると .task が
             // 再実行される。その際にゲームを初期化し直して score が 0 に戻るのを防ぐ。
