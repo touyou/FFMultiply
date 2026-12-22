@@ -260,7 +260,7 @@ private struct ActionLabel: View {
     var body: some View {
         Label(title, systemImage: systemImage)
             .font(.futuraBold(fixedSize: 16))
-            .foregroundStyle(.white)
+            .foregroundStyle(FFColor.onProminent)
             .padding(.horizontal, 18)
             .padding(.vertical, 12)
             .background(background, in: .capsule)
