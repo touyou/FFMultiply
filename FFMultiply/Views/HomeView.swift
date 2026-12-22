@@ -32,7 +32,7 @@ struct HomeView: View {
                 AdBannerView()
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(FFColor.white.ignoresSafeArea())
+            .background(FFColor.homeBackground.ignoresSafeArea())
         }
         .fullScreenCover(isPresented: Bindable(navigator).isPlayingTimeAttack) {
             GameView()

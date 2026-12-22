@@ -19,10 +19,10 @@ struct ResultView: View {
                 .foregroundStyle(.primary)
 
             if isHighScore {
-                // 明るいガラス下地でも読めるよう、赤カプセル+白文字のバッジにする。
+                // 明るいガラス下地でも読めるよう、文字を赤カプセルに載せたバッジにする。
                 Label("High Score", systemImage: "crown.fill")
                     .font(.futuraBold(size: 15))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(FFColor.onProminent)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
                     .background(FFColor.red, in: .capsule)

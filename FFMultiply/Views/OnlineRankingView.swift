@@ -40,7 +40,7 @@ struct OnlineRankingView: View {
                 Text("Your Rank: \(vm.myRank)")
                     .accessibilityIdentifier("yourRankLabel")
                     .font(.futuraMedium(size: 14))
-                    .foregroundStyle(Color(white: 0.33))
+                    .foregroundStyle(FFColor.mutedText)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
                     .background(FFColor.whiteBackground)
