@@ -84,7 +84,30 @@ struct WhatsNewSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                WhatsNewContent(release: release)
+                VStack(spacing: 32) {
+                    VStack(spacing: 12) {
+                        Text("What's New in FFMultiplier")
+                            .font(.largeTitle.bold())
+                            .multilineTextAlignment(.center)
+                        Text("Version \(release.version)")
+                            .font(.subheadline.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                        Text(release.greeting)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    VStack(alignment: .leading, spacing: 24) {
+                        ForEach(release.items) { item in
+                            WhatsNewRow(item: item)
+                        }
+                    }
+                }
+                .padding(.horizontal, 32)
+                .padding(.top, 48)
+                .padding(.bottom, 24)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
             }
             Button {
                 dismiss()
@@ -100,37 +123,6 @@ struct WhatsNewSheet: View {
             .padding(.bottom, 24)
         }
         .tint(FFColor.green)
-    }
-}
-
-private struct WhatsNewContent: View {
-    let release: WhatsNew.Release
-
-    var body: some View {
-        VStack(spacing: 32) {
-            VStack(spacing: 12) {
-                Text("What's New in FFMultiplier")
-                    .font(.largeTitle.bold())
-                    .multilineTextAlignment(.center)
-                Text("Version \(release.version)")
-                    .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                Text(release.greeting)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-            }
-            VStack(alignment: .leading, spacing: 24) {
-                ForEach(release.items) { item in
-                    WhatsNewRow(item: item)
-                }
-            }
-        }
-        .padding(.horizontal, 32)
-        .padding(.top, 48)
-        .padding(.bottom, 24)
-        .frame(maxWidth: 560)
-        .frame(maxWidth: .infinity)
     }
 }
 
@@ -158,10 +150,12 @@ private struct WhatsNewRow: View {
 }
 
 struct WhatsNewHistoryView: View {
+    @State private var selection: WhatsNew.Release?
+
     var body: some View {
         List(WhatsNew.releases) { release in
-            NavigationLink {
-                WhatsNewReleaseView(release: release)
+            Button {
+                selection = release
             } label: {
                 WhatsNewHistoryRow(release: release)
             }
@@ -173,22 +167,9 @@ struct WhatsNewHistoryView: View {
         .tint(FFColor.green)
         .scrollContentBackground(.hidden)
         .background(FFColor.settingGray.ignoresSafeArea())
-    }
-}
-
-private struct WhatsNewReleaseView: View {
-    let release: WhatsNew.Release
-
-    var body: some View {
-        ScrollView {
-            WhatsNewContent(release: release)
+        .sheet(item: $selection) { release in
+            WhatsNewSheet(release: release)
         }
-        .navigationTitle(Text("Version \(release.version)"))
-        #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
-        #endif
-        .tint(FFColor.green)
-        .background(FFColor.settingGray.ignoresSafeArea())
     }
 }
 
@@ -196,22 +177,10 @@ private struct WhatsNewHistoryRow: View {
     let release: WhatsNew.Release
 
     var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Version \(release.version)")
-                    .font(.headline.monospacedDigit())
-                HStack(spacing: 0) {
-                    ForEach(Array(release.items.enumerated()), id: \.element.id) { index, item in
-                        if index > 0 { Text(verbatim: " · ") }
-                        Text(item.title)
-                    }
-                }
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .contentShape(.rect)
+        // 一覧は版だけを並べる。中身は開いてから読む
+        Text("Version \(release.version)")
+            .font(.headline.monospacedDigit())
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(.rect)
     }
 }
