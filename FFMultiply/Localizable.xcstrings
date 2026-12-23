@@ -931,6 +931,259 @@
           }
         }
       }
+    },
+    "Settings" : {
+      "comment" : "設定画面のタイトル",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "comment" : "設定画面・確認ダイアログの取り消し",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "comment" : "設定画面の保存ボタン",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存"
+          }
+        }
+      }
+    },
+    "USER NAME" : {
+      "comment" : "設定画面のユーザー名の見出し",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ユーザー名"
+          }
+        }
+      }
+    },
+    "user name" : {
+      "comment" : "ユーザー名の入力欄のプレースホルダー",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ユーザー名"
+          }
+        }
+      }
+    },
+    "register name" : {
+      "comment" : "ランキングに載せる名前を入れるダイアログのタイトル",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前の登録"
+          }
+        }
+      }
+    },
+    "please set your username" : {
+      "comment" : "ランキングに載せる名前を入れるダイアログの本文",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランキングに載せる名前を入力してください"
+          }
+        }
+      }
+    },
+    "Online Ranking" : {
+      "comment" : "オンラインランキング画面のタイトル",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンラインランキング"
+          }
+        }
+      }
+    },
+    "Top50" : {
+      "comment" : "オンラインランキングの切り替え。上位 50 人",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トップ50"
+          }
+        }
+      }
+    },
+    "Nearby" : {
+      "comment" : "オンラインランキングの切り替え。自分の順位の前後",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分の前後"
+          }
+        }
+      }
+    },
+    "No Data" : {
+      "comment" : "ランキング・スコアが 1 件も無いとき",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "データがありません"
+          }
+        }
+      }
+    },
+    "Your Rank: %lld" : {
+      "comment" : "オンラインランキングの自分の順位",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたの順位: %lld"
+          }
+        }
+      }
+    },
+    "REGISTER MY SCORE" : {
+      "comment" : "オンラインランキングにハイスコアを登録するボタン",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スコアを登録"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "comment" : "オンラインランキングの共有ボタン",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有"
+          }
+        }
+      }
+    },
+    "My rank is %lld! Let's play FFMultiplier with me! #FFMultiplier" : {
+      "comment" : "オンラインランキングを共有するときの文",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランキング %lld 位になったよ！ FFMultiplier で一緒に遊ぼう！ #FFMultiplier"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "画面を閉じるボタン（アイコンのみの見た目でも読み上げ・メニューで使う）",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        }
+      }
+    },
+    "Local Score" : {
+      "comment" : "この端末のスコア画面のタイトル",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この端末のスコア"
+          }
+        }
+      }
+    },
+    "Delete All" : {
+      "comment" : "この端末のスコアをすべて消すボタン",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて削除"
+          }
+        }
+      }
+    },
+    "delete data" : {
+      "comment" : "この端末のスコアをすべて消す確認ダイアログのタイトル",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "データの削除"
+          }
+        }
+      }
+    },
+    "Result" : {
+      "comment" : "ゲーム終了後の結果カードの見出し",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果"
+          }
+        }
+      }
+    },
+    "SHARE" : {
+      "comment" : "結果カードの共有ボタン",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シェア"
+          }
+        }
+      }
+    },
+    "EXIT" : {
+      "comment" : "結果カード・遊び方を閉じるボタン",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        }
+      }
+    },
+    "I got %lld points! Let's play FFMultiplier with me! #FFMultiplier" : {
+      "comment" : "結果を共有するときの文",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 点取れたよ！ FFMultiplier で一緒に遊ぼう！ #FFMultiplier"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

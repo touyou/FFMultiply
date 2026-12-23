@@ -177,22 +177,10 @@ private struct WhatsNewHistoryRow: View {
     let release: WhatsNew.Release
 
     var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Version \(release.version)")
-                    .font(.headline.monospacedDigit())
-                HStack(spacing: 0) {
-                    ForEach(Array(release.items.enumerated()), id: \.element.id) { index, item in
-                        if index > 0 { Text(verbatim: " · ") }
-                        Text(item.title)
-                    }
-                }
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .contentShape(.rect)
+        // 一覧は版だけを並べる。中身は開いてから読む
+        Text("Version \(release.version)")
+            .font(.headline.monospacedDigit())
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(.rect)
     }
 }

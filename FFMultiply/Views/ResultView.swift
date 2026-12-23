@@ -8,9 +8,6 @@ struct ResultView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let shareURL = URL(string: "https://itunes.apple.com/us/app/ffmultiplier/id1151801381?l=ja&ls=1&mt=8")!
-    private var shareText: String {
-        "I got \(score) points! Let's play FFMultiplier with me! #FFMultiplier"
-    }
 
     var body: some View {
         VStack(spacing: 24) {
@@ -45,7 +42,7 @@ struct ResultView: View {
                 ? AnyLayout(VStackLayout(spacing: 12))
                 : AnyLayout(HStackLayout(spacing: 12))
             buttonLayout {
-                ShareLink(item: shareURL, message: Text(shareText)) {
+                ShareLink(item: shareURL, message: Text("I got \(score) points! Let's play FFMultiplier with me! #FFMultiplier")) {
                     Text("SHARE").frame(maxWidth: .infinity)
                 }
                 .ffButtonStyle(prominent: true, tint: FFColor.green)
