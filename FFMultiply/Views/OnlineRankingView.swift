@@ -69,7 +69,7 @@ struct OnlineRankingView: View {
                     FFCloseButton { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    ShareLink(item: shareURL, message: Text(shareText)) {
+                    ShareLink(item: shareURL, message: Text("My rank is \(vm.myRank)! Let's play FFMultiplier with me! #FFMultiplier")) {
                         Label("Share", systemImage: "square.and.arrow.up")
                     }
                 }
@@ -90,10 +90,6 @@ struct OnlineRankingView: View {
         } message: {
             Text("please set your username")
         }
-    }
-
-    private var shareText: String {
-        "My rank is \(vm.myRank)! Let's play FFMultiplier with me! #FFMultiplier"
     }
 }
 
