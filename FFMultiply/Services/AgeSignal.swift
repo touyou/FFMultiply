@@ -28,10 +28,11 @@ final class AgeSignal {
             } else {
                 UserDefaults.standard.set(true, forKey: Self.declinedKey)
             }
-        } catch AgeRangeService.Error.declinedOnboarding {
-            UserDefaults.standard.set(true, forKey: Self.declinedKey)
         } catch {
-            // 通信できないときなど。次の起動でたずね直す
+            // 案内を断られたら、もうたずねない。通信できないときなどは次の起動でたずね直す
+            if #available(iOS 27.0, *), case AgeRangeService.Error.declinedOnboarding = error {
+                UserDefaults.standard.set(true, forKey: Self.declinedKey)
+            }
         }
     }
 
