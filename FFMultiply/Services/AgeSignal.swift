@@ -24,7 +24,8 @@ final class AgeSignal {
         do {
             let response = try await AgeRangeService.shared.requestAgeRange(ageGates: 13, 16, 18, in: viewController)
             if case .sharing(let range) = response {
-                isKnownMinor = range.upperBound.map { $0 < 18 } ?? false
+                // upperBound は、16〜17 歳のとき 17 とも 18 とも読める（Apple の文書が食い違う）。18 歳以上なら nil
+                isKnownMinor = range.upperBound.map { $0 <= 18 } ?? false
             } else {
                 UserDefaults.standard.set(true, forKey: Self.declinedKey)
             }
