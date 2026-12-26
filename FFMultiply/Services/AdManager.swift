@@ -1,4 +1,4 @@
-// 起動の順番は UMP の同意 → ATT の許可 → SDK 起動 → 広告の読み込み（`prepareAds()`）。
+// 起動の順番は年齢の範囲（必要な地域だけ）→ UMP の同意 → ATT の許可 → SDK 起動 → 広告の読み込み（`prepareAds()`）。
 
 import Foundation
 import UIKit
@@ -30,6 +30,8 @@ final class AdManager {
 
     func prepareAds() async {
         guard !Self.adsDisabled else { return }
+        await AgeSignal.shared.resolve()
+        guard !AgeSignal.shared.isKnownMinor else { return }
         await ConsentManager.shared.gatherConsent()
         // ATT の許可を求めてから広告をロードする（許可状況に応じて配信が決まる）。
         await requestTrackingAuthorization()
@@ -39,7 +41,8 @@ final class AdManager {
     /// 同意が取れていれば SDK を起動し、インタースティシャルを事前ロードする。
     /// プライバシーの設定で同意が変わったあとにも呼ぶ。
     func startIfAllowed() {
-        guard !Self.adsDisabled, !isStarted, ConsentManager.shared.canRequestAds else { return }
+        guard !Self.adsDisabled, !AgeSignal.shared.isKnownMinor, !isStarted,
+              ConsentManager.shared.canRequestAds else { return }
         MobileAds.shared.start(completionHandler: nil)
         isStarted = true
         loadInterstitial()
