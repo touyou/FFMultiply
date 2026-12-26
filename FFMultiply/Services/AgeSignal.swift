@@ -17,7 +17,7 @@ final class AgeSignal {
 
     /// 必要な地域でだけたずねる。ほかの地域・古い OS・失敗したときは、今までどおり広告を出す。
     func resolve() async {
-        guard #available(iOS 26.4, *),
+        guard #available(iOS 26.2, *),
               !UserDefaults.standard.bool(forKey: Self.declinedKey),
               await Self.isRequestRequired(),
               let viewController = AdManager.rootViewController() else { return }
@@ -37,9 +37,10 @@ final class AgeSignal {
         }
     }
 
-    @available(iOS 26.4, *)
+    @available(iOS 26.2, *)
     private static func isRequestRequired() async -> Bool {
         if (try? await AgeRangeService.shared.isEligibleForAgeFeatures) == true { return true }
+        guard #available(iOS 26.4, *) else { return false }
         let features = try? await AgeRangeService.shared.requiredRegulatoryFeatures
         return features?.contains(.declaredAgeRangeRequired) == true
     }
