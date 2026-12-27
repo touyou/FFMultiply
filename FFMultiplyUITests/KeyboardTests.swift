@@ -28,11 +28,14 @@ final class KeyboardTests: XCTestCase {
         let score = app.staticTexts["resultScore"]
         XCTAssertTrue(score.waitForExistence(timeout: 10))
         let before = score.label
+        let input = app.staticTexts["answerInput"]
+        let inputBefore = input.label
 
         app.typeKey("4", modifierFlags: [])
         app.typeKey(.return, modifierFlags: [])
         Thread.sleep(forTimeInterval: 1)
         XCTAssertEqual(score.label, before, "時間切れのあとは点数が動かないはず")
+        XCTAssertEqual(input.label, inputBefore, "時間切れのあとは入力も受け付けないはず")
     }
 
     private func launchGame(extraArguments: [String] = []) throws -> XCUIApplication {
