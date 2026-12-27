@@ -11,37 +11,17 @@ final class AgeSignal {
 
     private(set) var isKnownMinor = false
 
-    private static let declinedKey = "ageRangeDeclined"
-
     private init() {}
 
     /// 必要な地域でだけたずねる。ほかの地域・古い OS・失敗したときは、今までどおり広告を出す。
     func resolve() async {
-        guard #available(iOS 26.2, *),
-              !UserDefaults.standard.bool(forKey: Self.declinedKey),
-              await Self.isRequestRequired(),
-              let viewController = AdManager.rootViewController() else { return }
-        do {
-            let response = try await AgeRangeService.shared.requestAgeRange(ageGates: 13, 16, 18, in: viewController)
-            if case .sharing(let range) = response {
-                // upperBound は、16〜17 歳のとき 17 とも 18 とも読める（Apple の文書が食い違う）。18 歳以上なら nil
-                isKnownMinor = range.upperBound.map { $0 <= 18 } ?? false
-            } else {
-                UserDefaults.standard.set(true, forKey: Self.declinedKey)
-            }
-        } catch {
-            // 案内を断られたら、もうたずねない。通信できないときなどは次の起動でたずね直す
-            if #available(iOS 27.0, *), case AgeRangeService.Error.declinedOnboarding = error {
-                UserDefaults.standard.set(true, forKey: Self.declinedKey)
-            }
-        }
-    }
-
-    @available(iOS 26.2, *)
-    private static func isRequestRequired() async -> Bool {
-        if (try? await AgeRangeService.shared.isEligibleForAgeFeatures) == true { return true }
-        guard #available(iOS 26.4, *) else { return false }
-        let features = try? await AgeRangeService.shared.requiredRegulatoryFeatures
-        return features?.contains(.declaredAgeRangeRequired) == true
+        guard #available(iOS 26.4, *),
+              let features = try? await AgeRangeService.shared.requiredRegulatoryFeatures,
+              features.contains(.declaredAgeRangeRequired),
+              let viewController = AdManager.rootViewController(),
+              let response = try? await AgeRangeService.shared.requestAgeRange(ageGates: 18, in: viewController),
+              case .sharing(let range) = response else { return }
+        // たずねた区切りに届かない人は nil。地域の決まりで 18 以外の区切り（16 など）が返ることもある
+        isKnownMinor = (range.lowerBound ?? 0) < 18
     }
 }

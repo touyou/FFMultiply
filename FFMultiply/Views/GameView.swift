@@ -18,6 +18,7 @@ struct GameView: View {
 
     var body: some View {
         GameLayout(vm: vm)
+        .onGameEditingKeys(delete: { vm.delete() }, done: { vm.done() })
         .background(FFColor.blackBackground.ignoresSafeArea())
         .statusBarHidden()
         .toast($vm.toast)
@@ -33,7 +34,11 @@ struct GameView: View {
             if ScreenshotFixture.isActive {
                 // 撮影用: タイマーを進めず固定の盤面で止める。リザルト指定ならすぐに終了させる。
                 vm.startForScreenshot(finished: ScreenshotFixture.showsResult)
-                if vm.isFinished { finishGame() }
+                if vm.isFinished {
+                    // 画面が開き切る前だと、名前の入力も広告の代わりの画面も出せない
+                    if ScreenshotFixture.asksForName { try? await Task.sleep(for: .seconds(1)) }
+                    finishGame()
+                }
                 return
             }
             #endif
@@ -69,6 +74,14 @@ struct GameView: View {
         } message: {
             Text("please set your username")
         }
+        // 名前の入力と広告は同時に出せない。入力を閉じ終わってから広告を出す
+        .onChange(of: showNamePrompt) { _, isShown in
+            guard !isShown else { return }
+            Task {
+                try? await Task.sleep(for: .milliseconds(600))
+                AdManager.shared.presentInterstitial()
+            }
+        }
     }
 
     // MARK: - 終了処理
@@ -87,15 +100,15 @@ struct GameView: View {
         isHighScore = best <= vm.score
 
         // スクリーンショット撮影中はランキングに登録しない（名前の入力も求めない）。
+        let registers = isHighScore && vm.score > 0 && !ScreenshotFixture.isActive
+        let asksForName = ScreenshotFixture.asksForName || (registers && scoreService.playerName.isEmpty)
         var asksForReview = false
-        if isHighScore && vm.score > 0 && !ScreenshotFixture.isActive {
-            if !scoreService.playerName.isEmpty {
-                RankingService.shared.register(name: scoreService.playerName, score: vm.score)
-                asksForReview = beatsPreviousBest && ReviewPrompt.recordAchievement()
-            } else {
-                nameInput = ""
-                showNamePrompt = true
-            }
+        if asksForName {
+            nameInput = ""
+            showNamePrompt = true
+        } else if registers {
+            RankingService.shared.register(name: scoreService.playerName, score: vm.score)
+            asksForReview = beatsPreviousBest && ReviewPrompt.recordAchievement()
         }
 
         // レビューを頼むときは広告を重ねない。リザルトを見てもらってから頼む
@@ -104,7 +117,7 @@ struct GameView: View {
                 try? await Task.sleep(for: .seconds(1))
                 requestReview()
             }
-        } else {
+        } else if !asksForName {
             AdManager.shared.presentInterstitial()
         }
         showResult = true
@@ -190,6 +203,7 @@ private struct GameDisplay: View {
                 } label: {
                     ActionLabel(title: "DELETE", systemImage: "delete.left.fill", background: FFColor.red)
                 }
+                .accessibilityIdentifier("deleteButton")
                 .accessibilityShowsLargeContentViewer()
                 Spacer(minLength: 8)
                 Text(vm.scoreText)
@@ -319,6 +333,28 @@ private struct KeypadKey: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(.rect)
         }
+        .keyboardShortcut(keyEquivalent, modifiers: [])
         .accessibilityShowsLargeContentViewer()
+        .background {
+            if number.rawValue >= FNum.a.rawValue {
+                ShiftedLetterShortcut(letter: keyEquivalent) { vm.tapNumber(number) }
+            }
+        }
+    }
+
+    private var keyEquivalent: KeyEquivalent {
+        KeyEquivalent(Character(number.symbol.lowercased()))
+    }
+}
+
+/// Shift を押しながらの英字を受ける見えないボタン。1 つのボタンに付けられるショートカットは 1 つなので分けている。
+private struct ShiftedLetterShortcut: View {
+    let letter: KeyEquivalent
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) { Color.clear }
+            .keyboardShortcut(letter, modifiers: .shift)
+            .accessibilityHidden(true)
     }
 }
