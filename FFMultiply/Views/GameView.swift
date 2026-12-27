@@ -34,7 +34,11 @@ struct GameView: View {
             if ScreenshotFixture.isActive {
                 // 撮影用: タイマーを進めず固定の盤面で止める。リザルト指定ならすぐに終了させる。
                 vm.startForScreenshot(finished: ScreenshotFixture.showsResult)
-                if vm.isFinished { finishGame() }
+                if vm.isFinished {
+                    // 画面が開き切る前だと、名前の入力も広告の代わりの画面も出せない
+                    if ScreenshotFixture.asksForName { try? await Task.sleep(for: .seconds(1)) }
+                    finishGame()
+                }
                 return
             }
             #endif
@@ -88,15 +92,15 @@ struct GameView: View {
         isHighScore = best <= vm.score
 
         // スクリーンショット撮影中はランキングに登録しない（名前の入力も求めない）。
+        let registers = isHighScore && vm.score > 0 && !ScreenshotFixture.isActive
+        let asksForName = ScreenshotFixture.asksForName || (registers && scoreService.playerName.isEmpty)
         var asksForReview = false
-        if isHighScore && vm.score > 0 && !ScreenshotFixture.isActive {
-            if !scoreService.playerName.isEmpty {
-                RankingService.shared.register(name: scoreService.playerName, score: vm.score)
-                asksForReview = beatsPreviousBest && ReviewPrompt.recordAchievement()
-            } else {
-                nameInput = ""
-                showNamePrompt = true
-            }
+        if asksForName {
+            nameInput = ""
+            showNamePrompt = true
+        } else if registers {
+            RankingService.shared.register(name: scoreService.playerName, score: vm.score)
+            asksForReview = beatsPreviousBest && ReviewPrompt.recordAchievement()
         }
 
         // レビューを頼むときは広告を重ねない。リザルトを見てもらってから頼む
