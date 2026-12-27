@@ -7,6 +7,8 @@
 // - ローカルスコアはメモリ上の SwiftData に置いた固定の履歴を使う（端末の保存先に触れない）
 // - ゲームはタイマーを止め、固定の問題・入力・得点で表示する
 //   （`-uitest-screenshot-result` を併せて付けると、開いた直後に終了してリザルトを出す）
+// さらに `-uitest-name-prompt` を付けると、リザルトで名前をたずね、広告の代わりの画面を出す
+// （UI テスト `NamePromptTests` 用。Firebase が無いので、名前の入力で OK を押すと落ちる）。
 //
 // 名前などの文言は撮影時の言語（`xcodebuild -testLanguage`）に合わせて切り替える。
 
@@ -25,6 +27,11 @@ enum ScreenshotFixture {
     /// ゲーム画面を開いた直後に終了させ、リザルトを表示するか。
     static var showsResult: Bool {
         isActive && ProcessInfo.processInfo.arguments.contains("-uitest-screenshot-result")
+    }
+
+    /// リザルトで名前をたずね、広告の代わりの画面を出すか。
+    static var asksForName: Bool {
+        showsResult && ProcessInfo.processInfo.arguments.contains("-uitest-name-prompt")
     }
 
     private static var isJapanese: Bool {

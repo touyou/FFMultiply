@@ -71,12 +71,31 @@ final class AdManager {
     }
 
     func presentInterstitial() {
+        #if DEBUG
+        if ScreenshotFixture.asksForName {
+            presentPlaceholderAd()
+            return
+        }
+        #endif
         guard !Self.adsDisabled else { return }
         guard let interstitial, let root = Self.rootViewController() else { return }
         interstitial.present(from: root)
         self.interstitial = nil
         loadInterstitial()
     }
+
+    #if DEBUG
+    private func presentPlaceholderAd() {
+        let label = UILabel()
+        label.text = "Ad"
+        label.accessibilityIdentifier = "placeholderAd"
+        label.backgroundColor = .systemBackground
+        let ad = UIViewController()
+        ad.view = label
+        ad.modalPresentationStyle = .fullScreen
+        Self.rootViewController()?.present(ad, animated: true)
+    }
+    #endif
 
     static func rootViewController() -> UIViewController? {
         let scene = UIApplication.shared.connectedScenes
