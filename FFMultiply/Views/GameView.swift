@@ -74,6 +74,14 @@ struct GameView: View {
         } message: {
             Text("please set your username")
         }
+        // 名前の入力と広告は同時に出せない。入力を閉じ終わってから広告を出す
+        .onChange(of: showNamePrompt) { _, isShown in
+            guard !isShown else { return }
+            Task {
+                try? await Task.sleep(for: .milliseconds(600))
+                AdManager.shared.presentInterstitial()
+            }
+        }
     }
 
     // MARK: - 終了処理
@@ -109,7 +117,7 @@ struct GameView: View {
                 try? await Task.sleep(for: .seconds(1))
                 requestReview()
             }
-        } else {
+        } else if !asksForName {
             AdManager.shared.presentInterstitial()
         }
         showResult = true
