@@ -17,12 +17,31 @@ enum WhatsNew {
         var id: String { version }
     }
 
-    @MainActor static let releases: [Release] = []
+    @MainActor static let releases: [Release] = [
+        Release(
+            version: "2.8.0",
+            greeting: "Thanks for playing.",
+            items: [
+                Item(
+                    systemImage: "keyboard",
+                    title: "Type your answers on a keyboard",
+                    message: "With a keyboard connected to your iPad, type answers with 0–9 and A–F. Return is DONE, and Delete erases a digit."
+                ),
+                Item(
+                    systemImage: "trophy",
+                    title: "Your high score, on the ranking",
+                    message: "Fixed an issue where the screen asking for your ranking name didn't always appear after a high score. You can add an earlier high score with REGISTER MY SCORE in ONLINE RANKING."
+                ),
+            ]
+        ),
+    ]
 
     @MainActor private(set) static var pending: Release?
 
     /// 起動時に 1 回だけ呼ぶ。新機能の無い版でも呼ぶ（新しく入れた人は、ここでこの版を見終えたことになる）
     @MainActor static func prepareOnLaunch(defaults: UserDefaults = .standard) {
+        // 撮影や UI テストの画面を、お知らせで覆わない
+        guard !ScreenshotFixture.isActive else { return }
         // 前の版から使っている人は、レビュー依頼のために記録している最初の起動日で見分ける（記録より前に呼ぶ）
         let isReturning = defaults.object(forKey: "reviewFirstLaunchDate") != nil
         let shows = AppUpdate.shouldShowWhatsNew(hasExistingData: isReturning, defaults: defaults)
