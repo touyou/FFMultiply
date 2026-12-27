@@ -18,6 +18,7 @@ struct GameView: View {
 
     var body: some View {
         GameLayout(vm: vm)
+        .onGameEditingKeys(delete: { vm.delete() }, done: { vm.done() })
         .background(FFColor.blackBackground.ignoresSafeArea())
         .statusBarHidden()
         .toast($vm.toast)
@@ -190,6 +191,7 @@ private struct GameDisplay: View {
                 } label: {
                     ActionLabel(title: "DELETE", systemImage: "delete.left.fill", background: FFColor.red)
                 }
+                .accessibilityIdentifier("deleteButton")
                 .accessibilityShowsLargeContentViewer()
                 Spacer(minLength: 8)
                 Text(vm.scoreText)
@@ -319,6 +321,28 @@ private struct KeypadKey: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(.rect)
         }
+        .keyboardShortcut(keyEquivalent, modifiers: [])
         .accessibilityShowsLargeContentViewer()
+        .background {
+            if number.rawValue >= FNum.a.rawValue {
+                ShiftedLetterShortcut(letter: keyEquivalent) { vm.tapNumber(number) }
+            }
+        }
+    }
+
+    private var keyEquivalent: KeyEquivalent {
+        KeyEquivalent(Character(number.symbol.lowercased()))
+    }
+}
+
+/// Shift を押しながらの英字を受ける見えないボタン。1 つのボタンに付けられるショートカットは 1 つなので分けている。
+private struct ShiftedLetterShortcut: View {
+    let letter: KeyEquivalent
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) { Color.clear }
+            .keyboardShortcut(letter, modifiers: .shift)
+            .accessibilityHidden(true)
     }
 }
