@@ -18,6 +18,11 @@ struct GameView: View {
 
     var body: some View {
         GameLayout(vm: vm)
+        .background {
+            GameEditingKeys(onDelete: vm.delete, onDone: vm.done)
+                .frame(width: 0, height: 0)
+                .accessibilityHidden(true)
+        }
         .background(FFColor.blackBackground.ignoresSafeArea())
         .statusBarHidden()
         .toast($vm.toast)
@@ -190,7 +195,6 @@ private struct GameDisplay: View {
                 } label: {
                     ActionLabel(title: "DELETE", systemImage: "delete.left.fill", background: FFColor.red)
                 }
-                .keyboardShortcut(.delete, modifiers: [])
                 .accessibilityShowsLargeContentViewer()
                 Spacer(minLength: 8)
                 Text(vm.scoreText)
@@ -206,7 +210,6 @@ private struct GameDisplay: View {
                 } label: {
                     ActionLabel(title: "DONE", systemImage: "checkmark", background: FFColor.green)
                 }
-                .keyboardShortcut(.return, modifiers: [])
                 .accessibilityShowsLargeContentViewer()
             }
             .padding(.horizontal)
