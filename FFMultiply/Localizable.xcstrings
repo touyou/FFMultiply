@@ -874,6 +874,91 @@
         }
       }
     },
+    "Thanks for playing." : {
+      "comment" : "2.8.0 の新機能のお知らせ。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thanks for playing."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いつも遊んでくれてありがとうございます。"
+          }
+        }
+      }
+    },
+    "Type your answers on a keyboard" : {
+      "comment" : "2.8.0 の新機能のお知らせ。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type your answers on a keyboard"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーボードで答えを打てます"
+          }
+        }
+      }
+    },
+    "With a keyboard connected to your iPad, type answers with 0–9 and A–F. Return is DONE, and Delete erases a digit." : {
+      "comment" : "2.8.0 の新機能のお知らせ。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With a keyboard connected to your iPad, type answers with 0–9 and A–F. Return is DONE, and Delete erases a digit."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPad につないだキーボードの 0〜9 と A〜F で答えを入力できます。Return で決定、Delete で 1 文字消えます。"
+          }
+        }
+      }
+    },
+    "Your high score, on the ranking" : {
+      "comment" : "2.8.0 の新機能のお知らせ。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your high score, on the ranking"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハイスコアをランキングに"
+          }
+        }
+      }
+    },
+    "Fixed an issue where the screen asking for your ranking name didn't always appear after a high score. You can add an earlier high score with REGISTER MY SCORE in ONLINE RANKING." : {
+      "comment" : "2.8.0 の新機能のお知らせ。",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed an issue where the screen asking for your ranking name didn't always appear after a high score. You can add an earlier high score with REGISTER MY SCORE in ONLINE RANKING."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハイスコアを出したときに、名前を聞く画面が出ないことがあったので直しました。前に出したハイスコアも、オンラインランキングの「スコアを登録」から載せられます。"
+          }
+        }
+      }
+    },
     "What's New in FFMultiplier" : {
       "comment" : "アップデート後に出す新機能のお知らせのタイトル。",
       "localizations" : {
