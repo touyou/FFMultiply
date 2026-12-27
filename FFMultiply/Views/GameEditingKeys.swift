@@ -4,8 +4,8 @@ import SwiftUI
 extension View {
     /// ハードウェアキーボードの Delete と Return を受ける。
     ///
-    /// この 2 つは `keyboardShortcut` でも `UIKeyCommand` でも届かなかった（文字のキーは届く）。
-    /// GameController はキーの上げ下げをフォーカスに関係なく直接知らせる。
+    /// GameController はキーを押した瞬間だけ知らせるので、Return を押しっぱなしにしても答えは 1 回しか送られない。
+    /// UI テストの `typeKey` からは、この 2 つのキーが届かない。
     func onGameEditingKeys(delete: @escaping @MainActor () -> Void, done: @escaping @MainActor () -> Void) -> some View {
         modifier(GameEditingKeysModifier(delete: delete, done: done))
     }
