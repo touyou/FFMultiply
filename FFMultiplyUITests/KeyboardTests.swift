@@ -1,5 +1,6 @@
 // iPad につないだキーボードでの操作。撮影用の固定の盤面（B × 7 を「4」まで入力、185 点）で確かめる。
 
+import UIKit
 import XCTest
 
 @MainActor
