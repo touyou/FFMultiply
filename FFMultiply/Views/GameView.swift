@@ -190,6 +190,7 @@ private struct GameDisplay: View {
                 } label: {
                     ActionLabel(title: "DELETE", systemImage: "delete.left.fill", background: FFColor.red)
                 }
+                .keyboardShortcut(.delete, modifiers: [])
                 .accessibilityShowsLargeContentViewer()
                 Spacer(minLength: 8)
                 Text(vm.scoreText)
@@ -205,6 +206,7 @@ private struct GameDisplay: View {
                 } label: {
                     ActionLabel(title: "DONE", systemImage: "checkmark", background: FFColor.green)
                 }
+                .keyboardShortcut(.return, modifiers: [])
                 .accessibilityShowsLargeContentViewer()
             }
             .padding(.horizontal)
@@ -319,6 +321,7 @@ private struct KeypadKey: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(.rect)
         }
+        .keyboardShortcut(KeyEquivalent(Character(number.symbol.lowercased())), modifiers: [])
         .accessibilityShowsLargeContentViewer()
     }
 }

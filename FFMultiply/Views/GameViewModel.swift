@@ -54,17 +54,17 @@ final class GameViewModel {
 
     /// 数字キー入力（最大 2 文字）。
     func tapNumber(_ value: FNum) {
-        guard input.count < 2 else { return }
+        guard !isFinished, input.count < 2 else { return }
         input += value.symbol
     }
 
     func delete() {
-        guard !input.isEmpty else { return }
+        guard !isFinished, !input.isEmpty else { return }
         input.removeLast()
     }
 
     func done() {
-        guard let current else { return }
+        guard !isFinished, let current else { return }
         let accepted = current.answer == input
         lastJudgement = Judgement(accepted: accepted)
         toast = accepted
