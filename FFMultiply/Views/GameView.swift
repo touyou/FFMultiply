@@ -18,11 +18,7 @@ struct GameView: View {
 
     var body: some View {
         GameLayout(vm: vm)
-        .background {
-            GameEditingKeys(onDelete: { vm.delete() }, onDone: { vm.done() })
-                .frame(width: 0, height: 0)
-                .accessibilityHidden(true)
-        }
+        .onGameEditingKeys(delete: { vm.delete() }, done: { vm.done() })
         .background(FFColor.blackBackground.ignoresSafeArea())
         .statusBarHidden()
         .toast($vm.toast)

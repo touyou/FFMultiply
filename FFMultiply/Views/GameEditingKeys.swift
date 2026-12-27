@@ -1,51 +1,39 @@
+import GameController
 import SwiftUI
-import UIKit
 
-/// キーボードの Return と Delete を受ける、見えないビュー。
-///
-/// 画面のボタンに `keyboardShortcut` を付けても、この 2 つは効かなかった（文字のキーは効く）。
-/// システムの文字入力やフォーカスより先に受けるには `UIKeyCommand` の優先指定が要る。
-/// 名前の入力欄が開くとそちらが first responder になるので、入力のじゃまはしない。
-struct GameEditingKeys: UIViewRepresentable {
-    let onDelete: () -> Void
-    let onDone: () -> Void
-
-    func makeUIView(context: Context) -> GameEditingKeysView {
-        GameEditingKeysView()
-    }
-
-    func updateUIView(_ view: GameEditingKeysView, context: Context) {
-        view.onDelete = onDelete
-        view.onDone = onDone
+extension View {
+    /// ハードウェアキーボードの Delete と Return を受ける。
+    ///
+    /// この 2 つは `keyboardShortcut` でも `UIKeyCommand` でも届かなかった（文字のキーは届く）。
+    /// GameController はキーの上げ下げをフォーカスに関係なく直接知らせる。
+    func onGameEditingKeys(delete: @escaping @MainActor () -> Void, done: @escaping @MainActor () -> Void) -> some View {
+        modifier(GameEditingKeysModifier(delete: delete, done: done))
     }
 }
 
-final class GameEditingKeysView: UIView {
-    var onDelete: (() -> Void)?
-    var onDone: (() -> Void)?
+private struct GameEditingKeysModifier: ViewModifier {
+    let delete: @MainActor () -> Void
+    let done: @MainActor () -> Void
 
-    override var canBecomeFirstResponder: Bool { true }
-
-    override var keyCommands: [UIKeyCommand]? {
-        let delete = UIKeyCommand(
-            input: UIKeyCommand.inputDelete, modifierFlags: [], action: #selector(pressDelete))
-        let done = UIKeyCommand(input: "\r", modifierFlags: [], action: #selector(pressDone))
-        for command in [delete, done] {
-            command.wantsPriorityOverSystemBehavior = true
-        }
-        // 押しっぱなしで DONE が続くと、空の答えのまま減点が重なる
-        if #available(iOS 26, *) {
-            done.repeatBehavior = .nonRepeatable
-        }
-        return [delete, done]
+    func body(content: Content) -> some View {
+        content
+            .onAppear { listen() }
+            .onDisappear { GCKeyboard.coalesced?.keyboardInput?.keyChangedHandler = nil }
+            // 遊んでいる途中でつないだキーボードも受ける
+            .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidConnect)) { _ in listen() }
     }
 
-    override func didMoveToWindow() {
-        super.didMoveToWindow()
-        if window != nil { becomeFirstResponder() }
+    private func listen() {
+        GCKeyboard.coalesced?.keyboardInput?.keyChangedHandler = { [delete, done] _, _, keyCode, isPressed in
+            guard isPressed else { return }
+            let action: (@MainActor () -> Void)? = switch keyCode {
+            case .deleteOrBackspace: delete
+            case .returnOrEnter, .keypadEnter: done
+            default: nil
+            }
+            guard let action else { return }
+            // `handlerQueue` の既定はメインキュー
+            MainActor.assumeIsolated { action() }
+        }
     }
-
-    @objc private func pressDelete() { onDelete?() }
-
-    @objc private func pressDone() { onDone?() }
 }
