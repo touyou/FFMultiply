@@ -1269,6 +1269,28 @@
           }
         }
       }
+    },
+    "Previous" : {
+      "comment" : "遊び方の前のページへ戻るボタン（アイコンのみ。読み上げで使う）",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前へ"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "comment" : "遊び方の次のページへ進むボタン（アイコンのみ。読み上げで使う）",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次へ"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
