@@ -1,0 +1,29 @@
+name: Store check
+
+# 掲載文の字数、訳し漏れ、差し込み記号の食い違いを見る。中身は touyou/skills の store-pipeline
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "**/*.xcstrings"
+      - "metadata/**"
+      - "scripts/store*.json"
+      - ".github/workflows/store-check.yml"
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  store-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # PR の比較元 (HEAD^1) まで取る
+          fetch-depth: 2
+      - uses: touyou/skills/skills/store-pipeline@main
+        with:
+          base: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
