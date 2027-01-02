@@ -24,6 +24,6 @@ jobs:
         with:
           # PR の比較元 (HEAD^1) まで取る
           fetch-depth: 2
-      - uses: touyou/skills/skills/store-pipeline@feature/store-pipeline
+      - uses: touyou/skills/skills/store-pipeline@main
         with:
           base: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
